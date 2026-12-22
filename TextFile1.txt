@@ -1,0 +1,245 @@
+﻿/* #region AddStudent
+
+            // is it empty or not! 
+            if (string.IsNullOrWhiteSpace(txtTc.Text) || string.IsNullOrWhiteSpace(txtisim.Text) ||
+                string.IsNullOrWhiteSpace(txtSoyisim.Text) || string.IsNullOrWhiteSpace(txtUlke.Text) ||
+                string.IsNullOrWhiteSpace(comboBoxSinifAdd.Text) || string.IsNullOrWhiteSpace(txtBolum.Text) ||
+                string.IsNullOrWhiteSpace(comboBoxOgrenimAdd.Text) || string.IsNullOrWhiteSpace(txtOdaNumara.Text) ||
+                string.IsNullOrWhiteSpace(comboBoxOdeme.Text) || string.IsNullOrWhiteSpace(txtEposta.Text) ||
+                string.IsNullOrWhiteSpace(txtTelefon.Text))
+            {
+                MessageBox.Show("Lütfen tüm alanları doldurun!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // daha onceden var mi bu ogrenci controlu 
+            string connectionString = @"Data Source=C:\Users\faizu\source\repos\ilimYayma\database.db;Version=3;";
+            using (SQLiteConnection con = new SQLiteConnection(connectionString))
+            {
+                try
+                {
+                    con.Open();
+
+                    //check student query 
+                    string checkquery = "SELECT COUNT(*) FROM StudentsManagement WHERE TC=@TC";
+                    using (SQLiteCommand checkCommand = new SQLiteCommand(checkquery, con))
+                    {
+                        checkCommand.Parameters.AddWithValue("@TC", txtTc.Text);
+                        int count = Convert.ToInt32(checkCommand.ExecuteScalar());
+
+                        if (count > 0)
+                        {
+                            MessageBox.Show("Bu öğrenci zaten ekli!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+
+                    // bos Oda da mi ekleniyor? 
+                    string checkOdaquery = "SELECT COUNT(*) FROM StudentsManagement WHERE Oda=@Oda";
+                    using (SQLiteCommand checkCommand = new SQLiteCommand(checkOdaquery, con))
+                    {
+                        checkCommand.Parameters.AddWithValue("@Oda", txtOdaNumara.Text);
+                        int countOda = Convert.ToInt32(checkCommand.ExecuteScalar());
+
+                        if (countOda >=4)
+                        {
+                            MessageBox.Show($"Oda {txtOdaNumara.Text} dolu! Lütfen başka bir oda seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+
+
+
+                    // insert Student
+                    string birthday = dateTimePickerAdd.Value.ToString("yyyy-MM-dd");
+                    string query = "INSERT INTO StudentsManagement (TC, Isim, Soyisim, dogumTarihi, vatandas, Sinif, Bolum, ogrenimTuru, Oda,odeme, posta, telefonNo) " +
+                                   "VALUES (@TC, @Isim, @Soyisim, @dogumTarihi, @vatandas, @Sinif, @Bolum, @ogrenimTuru, @Oda,@odeme, @posta, @telefonNo)";
+
+                    using (SQLiteCommand command = new SQLiteCommand(query, con))
+                    {
+                        command.Parameters.AddWithValue("@TC", txtTc.Text);
+                        command.Parameters.AddWithValue("@Isim", txtisim.Text);
+                        command.Parameters.AddWithValue("@Soyisim", txtSoyisim.Text);
+                        command.Parameters.AddWithValue("@dogumTarihi", birthday);
+                        command.Parameters.AddWithValue("@vatandas", txtUlke.Text);
+                        command.Parameters.AddWithValue("@Sinif", comboBoxSinifAdd.Text);
+                        command.Parameters.AddWithValue("@Bolum", txtBolum.Text);
+                        command.Parameters.AddWithValue("@ogrenimTuru", comboBoxOgrenimAdd.Text);
+                        command.Parameters.AddWithValue("@Oda", txtOdaNumara.Text);
+                        command.Parameters.AddWithValue("@odeme", comboBoxOdeme.Text);
+                        command.Parameters.AddWithValue("@posta", txtEposta.Text);
+                        command.Parameters.AddWithValue("@telefonNo", txtTelefon.Text);
+
+                        // Veri ekleme işlemi için ExecuteNonQuery kullanılmalıdır
+                        command.ExecuteNonQuery();
+                        MessageBox.Show("Başarıyla Eklendi", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        con.Close();
+
+
+                        // Cleare table 
+                        txtTc.Text = string.Empty;
+                        txtisim.Text = string.Empty;
+                        txtSoyisim.Text = string.Empty;
+                        dateTimePickerAdd.Text = string.Empty;
+                        txtUlke.Text = string.Empty;
+                        comboBoxSinifAdd.Text = string.Empty;
+                        txtBolum.Text = string.Empty;
+                        comboBoxOgrenimAdd.Text = string.Empty;
+                        txtOdaNumara.Text = string.Empty;
+                        txtEposta.Text = string.Empty;
+                        txtTelefon.Text = string.Empty;
+                        comboBoxOdeme.Text = string.Empty;
+
+
+
+
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            #endregion*/
+
+
+
+
+
+
+
+
+
+             /*    #region Update Students
+
+                // is it empty or not! 
+                if (string.IsNullOrWhiteSpace(txtTc.Text) || string.IsNullOrWhiteSpace(txtisim.Text) ||
+                    string.IsNullOrWhiteSpace(txtSoyisim.Text) || string.IsNullOrWhiteSpace(txtUlke.Text) ||
+                    string.IsNullOrWhiteSpace(comboBoxSinifAdd.Text) || string.IsNullOrWhiteSpace(txtBolum.Text) ||
+                    string.IsNullOrWhiteSpace(comboBoxOgrenimAdd.Text) || string.IsNullOrWhiteSpace(txtOdaNumara.Text) ||
+                    string.IsNullOrWhiteSpace(comboBoxOdeme.Text) || string.IsNullOrWhiteSpace(txtEposta.Text) ||
+                    string.IsNullOrWhiteSpace(txtTelefon.Text))
+                {
+                    MessageBox.Show("Lütfen tüm alanları doldurun!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return; 
+                }
+
+
+
+
+                string connectionString = @"Data Source=C:\Users\faizu\source\repos\ilimYayma\database.db;Version=3;";
+                string birthday = dateTimePickerAdd.Value.ToString("yyyy-MM-dd");
+                using (SQLiteConnection con = new SQLiteConnection(connectionString))
+                {
+                    try
+                    {
+                        con.Open();
+                        string query = "UPDATE StudentsManagement SET TC=@TC, Isim=@Isim, Soyisim=@Soyisim, dogumTarihi=@dogumTarihi, vatandas=@vatandas," +
+                            " Sinif=@Sinif, Bolum=@Bolum, odeme=@odeme, ogrenimTuru=@ogrenimTuru, Oda=@Oda, posta=@posta, telefonNo=@telefonNo WHERE TC=@TC";
+
+                        using (SQLiteCommand command = new SQLiteCommand(query, con))
+                        {
+                            command.Parameters.AddWithValue("@TC", txtTc.Text);
+                            command.Parameters.AddWithValue("@Isim", txtisim.Text);
+                            command.Parameters.AddWithValue("@Soyisim", txtSoyisim.Text);
+                            command.Parameters.AddWithValue("@dogumTarihi", birthday);
+                            command.Parameters.AddWithValue("@vatandas", txtUlke.Text);
+                            command.Parameters.AddWithValue("@Sinif", comboBoxSinifAdd.Text);
+                            command.Parameters.AddWithValue("@Bolum", txtBolum.Text);
+                            command.Parameters.AddWithValue("@ogrenimTuru", comboBoxOgrenimAdd.Text);
+                            command.Parameters.AddWithValue("@Oda", txtOdaNumara.Text);
+                            command.Parameters.AddWithValue("@odeme", comboBoxOdeme.Text);
+                            command.Parameters.AddWithValue("@posta", txtEposta.Text);
+                            command.Parameters.AddWithValue("@telefonNo", txtTelefon.Text);
+
+                            // Veri ekleme işlemi için ExecuteNonQuery kullanılmalıdır
+                            command.ExecuteNonQuery();
+                            MessageBox.Show("Başarıyla Güncellendi", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            con.Close();
+
+
+                            // Clear table 
+                            txtTc.Text = string.Empty;
+                            txtisim.Text = string.Empty;
+                            txtSoyisim.Text = string.Empty;
+                            dateTimePickerAdd.Text = string.Empty;
+                            txtUlke.Text = string.Empty;
+                            comboBoxSinifAdd.Text = string.Empty;
+                            txtBolum.Text = string.Empty;
+                            comboBoxOgrenimAdd.Text = string.Empty;
+                            txtOdaNumara.Text = string.Empty;
+                            txtEposta.Text = string.Empty;
+                            txtTelefon.Text = string.Empty;
+                            comboBoxOdeme.Text = string.Empty;
+
+
+
+
+
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                #endregion
+            */
+
+
+
+
+
+             /*   #region Delete Students
+
+               if (string.IsNullOrEmpty(txtTc.Text))
+               {
+                   MessageBox.Show("Öğrenci bulunmadı", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                   return;
+               }
+
+               string connectionString = @"Data Source=C:\Users\faizu\source\repos\ilimYayma\database.db;Version=3;";
+               string birthday = dateTimePickerAdd.Value.ToString("yyyy-MM-dd");
+               using (SQLiteConnection con = new SQLiteConnection(connectionString))
+               {
+                   try
+                   {
+                       con.Open();
+                       string query = "DELETE FROM StudentsManagement WHERE TC=@TC ";
+
+                       using (SQLiteCommand command = new SQLiteCommand(query, con))
+                       {
+                           command.Parameters.AddWithValue("@TC", txtTc.Text);
+                           // Veri ekleme işlemi için ExecuteNonQuery kullanılmalıdır
+                           command.ExecuteNonQuery();
+                           MessageBox.Show("Başarıyla Silindi", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                           con.Close();
+
+
+                           // Cleare table 
+                           txtTc.Text = string.Empty;
+                           txtisim.Text = string.Empty;
+                           txtSoyisim.Text = string.Empty;
+                           dateTimePickerAdd.Text = string.Empty;
+                           txtUlke.Text = string.Empty;
+                           comboBoxSinifAdd.Text = string.Empty;
+                           txtBolum.Text = string.Empty;
+                           comboBoxOgrenimAdd.Text = string.Empty;
+                           txtOdaNumara.Text = string.Empty;
+                           txtEposta.Text = string.Empty;
+                           txtTelefon.Text = string.Empty;
+                           comboBoxOdeme.Text = string.Empty;
+
+
+
+
+
+                       }
+                   }
+                   catch (Exception ex)
+                   {
+                       MessageBox.Show("Hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                   }
+               }
+               #endregion */
