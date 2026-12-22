@@ -31,3 +31,8 @@ A C# Windows Forms desktop application developed as university coursework for **
 ├── database.sqbpro       # SQLite database project file
 ├── databasenew.sqbpro    # Updated SQLite database project file
 └── ilimYayma.sln         # Visual Studio solution file
+
+---
+**Author:** Sayed Amjad Fawad  
+**Student ID:** 2410213509  
+**Course:** CPE317 - (A) — Visual Programming (Karabük University)
