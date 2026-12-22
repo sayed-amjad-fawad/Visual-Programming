@@ -2,6 +2,10 @@
 
 A C# Windows Forms desktop application developed as university coursework for **Visual Programming**. The system streamlines student dormitory administration, including student profile management, monthly payment tracking, and visual reporting with local database integration.
 
+**Name:** Sayed Amjad Fawad  
+**ID:** 2410213509  
+**Course Code:** CPE317 - (A)
+
 ## Features
 
 - **Student Management:** Add, update, and manage student profiles (name, email, phone number, and contact details).
@@ -31,8 +35,3 @@ A C# Windows Forms desktop application developed as university coursework for **
 ├── database.sqbpro       # SQLite database project file
 ├── databasenew.sqbpro    # Updated SQLite database project file
 └── ilimYayma.sln         # Visual Studio solution file
-
----
-**Author:** Sayed Amjad Fawad  
-**Student ID:** 2410213509  
-**Course:** CPE317 - (A) — Visual Programming (Karabük University)
